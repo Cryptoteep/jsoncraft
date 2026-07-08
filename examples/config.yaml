@@ -1,0 +1,25 @@
+# Example config.yaml — try converting it to JSON
+#   jc convert --from yaml --to json examples/config.yaml
+
+app:
+  name: jsoncraft-demo
+  version: 0.1.0
+  port: 3000
+  debug: true
+
+database:
+  host: localhost
+  port: 5432
+  name: appdb
+  pool:
+    min: 2
+    max: 10
+
+features:
+  - authentication
+  - logging
+  - metrics
+
+limits:
+  requestsPerMinute: 1000
+  payloadMaxBytes: 1048576

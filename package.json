@@ -1,0 +1,67 @@
+{
+  "name": "jsoncraft",
+  "version": "0.1.0",
+  "description": "A zero-dependency, TypeScript-first JSON toolkit for querying, transforming, and converting JSON data.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+    "types": "./dist/index.d.ts",
+    "import": "./dist/index.js"
+    },
+    "./cli": {
+    "types": "./dist/cli.d.ts",
+    "import": "./dist/cli.js"
+    }
+  },
+  "bin": {
+    "jc": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "bun run build",
+    "cli": "bun run src/cli.ts"
+  },
+  "keywords": [
+    "json",
+    "jsonpath",
+    "query",
+    "transform",
+    "yaml",
+    "csv",
+    "jsonl",
+    "cli",
+    "toolkit",
+    "zero-dependency",
+    "typescript",
+    "diff",
+    "merge",
+    "convert"
+  ],
+  "author": "Cryptoteep",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cryptoteep/jsoncraft.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cryptoteep/jsoncraft/issues"
+  },
+  "homepage": "https://github.com/Cryptoteep/jsoncraft#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0"
+  }
+}

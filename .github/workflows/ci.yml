@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build & Lint
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 20, 22]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Type-check & build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Smoke test the CLI
+        run: |
+          echo '{"users":[{"id":1,"name":"Alice"},{"id":2,"name":"Bob"}]}' > smoke.json
+          node dist/cli.js query '$.users[*].name' smoke.json
+          node dist/cli.js pick id,name smoke.json
+          node dist/cli.js convert --to yaml smoke.json
+          node dist/cli.js stats smoke.json

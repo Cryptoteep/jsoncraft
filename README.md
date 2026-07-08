@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@cryptoteep/jsoncraft"><img alt="npm version" src="https://img.shields.io/npm/v/%40cryptoteep%2Fjsoncraft.svg"></a>
+  <a href="https://www.npmjs.com/package/@cryptoteep/jsoncraft"><img alt="npm downloads" src="https://img.shields.io/npm/dm/%40cryptoteep%2Fjsoncraft.svg"></a>
   <a href="#license"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-success.svg">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-blue.svg">
@@ -37,17 +39,17 @@ It runs anywhere JavaScript does: Node.js, Bun, Deno, and modern browsers.
 ## 📦 Installation
 
 ```bash
-npm install jsoncraft
+npm install @cryptoteep/jsoncraft
 # or
-bun add jsoncraft
+bun add @cryptoteep/jsoncraft
 # or
-pnpm add jsoncraft
+pnpm add @cryptoteep/jsoncraft
 ```
 
 For CLI-only usage, install globally:
 
 ```bash
-npm install -g jsoncraft
+npm install -g @cryptoteep/jsoncraft
 ```
 
 ## 🚀 Quick start
@@ -58,7 +60,7 @@ npm install -g jsoncraft
 import {
   query, pick, omit, flatten, groupBy, sortBy,
   convert, format, diff, merge, validate,
-} from 'jsoncraft';
+} from '@cryptoteep/jsoncraft';
 
 // ── Query with JSONPath ─────────────────────────────────
 const data = {
@@ -192,7 +194,7 @@ query(data, '$.store.*');                       // all store children
 
 ```typescript
 import { pick, omit, map, filter, renameKeys, flatten, unflatten,
-         groupBy, sortBy, chunk, unique, clone } from 'jsoncraft';
+         groupBy, sortBy, chunk, unique, clone } from '@cryptoteep/jsoncraft';
 
 clone(value);                    // deep clone
 pick(obj, ['id', 'name']);       // keep only these keys
@@ -211,7 +213,7 @@ unique(arr);                     // deduplicate
 ### Convert
 
 ```typescript
-import { convert, parse, stringify } from 'jsoncraft';
+import { convert, parse, stringify } from '@cryptoteep/jsoncraft';
 
 convert(input, 'json', 'yaml');         // JSON string → YAML string
 parse(input, 'csv');                    // parse CSV into JSON
@@ -227,7 +229,7 @@ Supported formats: `json`, `yaml`, `csv`, `jsonl`, `properties`, `toml`.
 ### Format
 
 ```typescript
-import { format, formatCompact, colorize, size, countNodes, depth } from 'jsoncraft';
+import { format, formatCompact, colorize, size, countNodes, depth } from '@cryptoteep/jsoncraft';
 
 format(value, { indent: 2, color: true, sortKeys: true });
 formatCompact(value);
@@ -240,7 +242,7 @@ depth(value);       // max nesting depth
 ### Diff & Merge
 
 ```typescript
-import { diff, applyPatch, merge, mergeMany, intersect, union } from 'jsoncraft';
+import { diff, applyPatch, merge, mergeMany, intersect, union } from '@cryptoteep/jsoncraft';
 
 const entries = diff(before, after);
 const restored = applyPatch(before, entries);
@@ -254,7 +256,7 @@ union(arrA, arrB); // deduplicated concatenation
 ### Validate
 
 ```typescript
-import { validate, formatErrors } from 'jsoncraft';
+import { validate, formatErrors } from '@cryptoteep/jsoncraft';
 
 const schema = {
   type: 'object',

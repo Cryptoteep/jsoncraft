@@ -1,5 +1,5 @@
 {
-  "name": "jsoncraft",
+  "name": "@cryptoteep/jsoncraft",
   "version": "0.1.0",
   "description": "A zero-dependency, TypeScript-first JSON toolkit for querying, transforming, and converting JSON data.",
   "type": "module",
@@ -28,7 +28,7 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "lint": "tsc --noEmit",
-    "prepublishOnly": "bun run build",
+    "prepublishOnly": "npm run build",
     "cli": "bun run src/cli.ts"
   },
   "keywords": [
